@@ -1,0 +1,7 @@
+import fs from 'fs';import {Chess} from 'chess.js';import {sf} from './sf.mjs';import {GAMES} from '../src/data/games.js';
+const out={};const jobs=[];for(const g of GAMES){const c=new Chess();const s=g.moves.replace(/\{[^}]*\}/g,' ').trim().split(/\s+/);const F=[c.fen()];const S=[];const L=[];for(const t of s){const m=c.move(t);S.push(m.san);L.push(m.lan);F.push(c.fen())}out[g.id]=Array(F.length);F.forEach((f,i)=>jobs.push([g.id,i,f,new Chess(f).isGameOver()]));g.S=S;g.L=L}
+let k=0;await Promise.all(Array.from({length:7},async()=>{const e=sf();while(k<jobs.length){const [id,i,f,o]=jobs[k++];if(o){out[id][i]=[new Chess(f).isCheckmate()?-10000:0,'',''];continue}const r=await e.eval(f,19);out[id][i]=[r.cp,r.best,r.pv.split(' ').slice(0,6).join(' ')]}e.quit()}));
+fs.writeFileSync('public/analysis.json',JSON.stringify(out));
+const wp=cp=>50+50*(2/(1+Math.exp(-0.00368208*Math.max(-1500,Math.min(1500,cp))))-1);
+for(const g of GAMES){const E=out[g.id];const t=[];g.S.forEach((s,i)=>{const loss=wp(E[i][0])-wp(-E[i+1][0]);if(loss>=8&&E[i][1]!==g.L[i]){const c=new Chess();g.S.slice(0,i).forEach(x=>c.move(x));const b=E[i][1];let bs='';try{bs=c.move({from:b.slice(0,2),to:b.slice(2,4),promotion:b[4]}).san}catch{}t.push(`${Math.floor(i/2)+1}${i%2?'...':'.'}${s} -${loss.toFixed(0)} (best ${bs}; ${(i%2?-1:1)*E[i][0]}>${(i%2?1:-1)*E[i+1][0]})`)}});console.log(g.id,'|',t.join(' | '))}
+process.exit();

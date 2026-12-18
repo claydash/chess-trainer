@@ -1,0 +1,19 @@
+{
+  "name": "chess-trainer",
+  "version": "1.0.0",
+  "description": "Chess trainer with Stockfish in the browser",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "check": "node tools/check-openings.mjs"
+  },
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "esbuild": "^0.28.2",
+    "stockfish": "^19.0.2"
+  }
+}

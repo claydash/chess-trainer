@@ -1,0 +1,7 @@
+import {Chess} from 'chess.js';import {sf} from './sf.mjs';import {TRAPS,MATES,SAVES} from '../src/data/tricks.js';const e=sf();
+for(const t of process.argv[2]?[]:TRAPS){const c=new Chess();let bad='';const s=t.moves.replace(/\{[^}]*\}/g,' ').trim().split(/\s+/);let out=[];for(let i=0;i<s.length;i++){const f=c.fen();const mine=(i%2===0)===(t.side==='white');if(i===t.find&&!mine)out.push('FIND-WRONG-SIDE');
+ let b;if(i>=t.find&&mine)b=await e.eval(f,16);let m;try{m=c.move(s[i])}catch(x){out.push('ILLEGAL '+s[i]+' '+f);break}
+ if(b&&b.best!==m.lan){const a=c.isGameOver()?{cp:-9999}:await e.eval(c.fen(),16);if(b.cp+a.cp>60)out.push(`${s[i]} ${-a.cp} best ${b.best} ${b.cp}`)}}
+ const z=c.isCheckmate()?'MATE':-(await e.eval(c.fen(),16)).cp*((c.turn()==='w')===(t.side==='white')?-1:1);console.log(t.id,z,out.join(' ; '))}
+for(const [id,,fen] of [...MATES,...SAVES.map(x=>[x.id,0,x.fen])]){let c;try{c=new Chess(fen)}catch(x){console.log(id,'BADFEN',x.message);continue}if(c.isCheck()&&0);{const q=fen.split(' ');q[1]=q[1]==='w'?'b':'w';let bad=0;try{bad=new Chess(q.join(' ')).inCheck()}catch{}if(bad){console.log(id,'ILLEGAL: other king in check');continue}}const r=await e.eval(fen,18);const l=[];for(const u of r.pv.split(' ')){try{l.push(c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}).san)}catch{break}}console.log(id,r.cp>9900?'M'+(10000-r.cp):r.cp,l.slice(0,9).join(' '))}
+e.quit();process.exit()

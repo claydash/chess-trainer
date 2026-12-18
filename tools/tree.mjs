@@ -1,0 +1,3 @@
+import fs from 'fs';const G=fs.readFileSync(process.argv[2],'utf8').trim().split('\n').map(l=>{const p=l.split('|');return{r:+p[2],m:p[5].split(' ')}});
+for(const [side,q] of process.argv.slice(3).map(x=>x.split(':'))){const p=q.split(' ');const g=G.filter(x=>p.every((m,i)=>x.m[i]===m));const t={};for(const x of g){const m=x.m[p.length];if(!m)continue;(t[m]??=[0,0]);t[m][0]++;t[m][1]+=side==='w'?x.r:1-x.r}
+console.log(`[${side}] ${q} n=${g.length} ${(100*g.reduce((a,x)=>a+(side==='w'?x.r:1-x.r),0)/g.length).toFixed(1)}% -> `+Object.entries(t).sort((a,b)=>b[1][0]-a[1][0]).slice(0,7).map(([m,v])=>`${m} ${v[0]} ${(100*v[1]/v[0]).toFixed(0)}%`).join(', '))}
