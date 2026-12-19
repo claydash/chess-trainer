@@ -3,7 +3,7 @@ import {OPENINGS} from './data/openings.js';import {TACTICS,STRATEGY} from './da
 import {reviewView,myGamesView} from './review.js';import {REP} from './data/repertoire.js';import {SAVES} from './data/tricks.js';import {tricksView,trapView,mateView,trickCount,nextTrick} from './tricks.js';import {legendsView,legendView} from './legends.js';import {mistakesView,mistakePlay,dueMist} from './mistakes.js';import {readyView,examView} from './ready.js';import {mountLive} from './live.js';import {analysisView} from './analysis.js';
 const LIB=[...REP,...OPENINGS],EG=[...ENDGAMES,...SAVES];
 const main=$('#main');let cleanup=[];export const onLeave=f=>cleanup.push(f);
-const NAV=[['','Today'],['guide','Guide'],['openings','Openings'],['tricks','Tricks'],['middlegame','Middlegame'],['endgames','Endgames'],['legends','Legendary games'],['play','Play'],['analyse','Analysis board'],['mygames','My games'],['ready','Ready for 2000']];
+const NAV=[['','Today'],['guide','Guide'],['openings','Openings'],['tricks','Tricks'],['middlegame','Middlegame'],['endgames','Endgames'],['legends','Legendary games'],['play','Play'],['analyse','Self-play board'],['mygames','My games'],['ready','Ready for 2000']];
 const PARENT={train:'middlegame',calc:'middlegame',vision:'middlegame',master:'legends',review:'mygames',mistakes:'mygames',exam:'ready'};
 export const go=h=>{location.hash='#/'+h};
 const opp=s=>s==='white'?'black':'white';

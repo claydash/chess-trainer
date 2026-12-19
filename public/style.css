@@ -65,3 +65,8 @@ cg-board square.move-dest{background:radial-gradient(rgba(20,33,27,.42) 20%,tran
 .an .pv b.pw{background:#f2f2ee;color:#222}.an .pv b.pb{background:#403d39;color:#fff}
 .an .tg{gap:16px}
 .an .rv td:first-child{white-space:nowrap}
+.an .opts{display:grid;gap:8px;margin:12px 0}.an .opts select{margin-left:6px}
+.an .turn{font-weight:700;margin:6px 0;display:flex;align-items:center;gap:8px}.an .turn:empty{display:none}
+.tc{width:14px;height:14px;border-radius:50%;border:2px solid #403d39;display:inline-block}.tc.w{background:#fff}.tc.b{background:#403d39}
+.an .alt{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:.82rem;color:var(--soft);background:var(--bg);border-radius:5px;padding:1px 6px;margin:2px 6px 2px 2px}
+.an .alt .m{font-size:.82rem;padding:2px 4px}
