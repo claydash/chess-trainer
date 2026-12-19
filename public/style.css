@@ -49,3 +49,19 @@ cg-board square.move-dest{background:radial-gradient(rgba(20,33,27,.42) 20%,tran
 .ol{display:grid;grid-template-columns:240px minmax(0,1fr);gap:6px 24px;align-items:start;margin-bottom:14px}.ol .dg{width:100%;margin-top:6px}@media(max-width:560px){.ol{grid-template-columns:minmax(0,1fr)}.ol .dg{max-width:280px}}.print .ol{grid-template-columns:170px minmax(0,1fr);break-inside:avoid}
 .dg coords{display:none}.nm{display:block;font-weight:650;margin-top:8px}.lgrid .ok .nm::after{content:" ✓";color:var(--good)}
 @media print{.print h3+.fine,.print h3+p,.print h4+p{break-after:avoid}.print td{padding:5px 10px 5px 0}.print th{padding:4px 10px 4px 0}}
+/* analysis board */
+.anb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:stretch}
+.evb{position:relative;background:#403d39;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.evb[hidden]{display:none}.anb:has(.evb[hidden]){grid-template-columns:minmax(0,1fr)}
+.evb i{display:block;background:#f2f2ee;width:100%;transition:height .35s ease}
+.evb.fl{flex-direction:column-reverse}.evb.fl i{}
+.evb span{position:absolute;left:0;right:0;text-align:center;font:700 10px/1 Archivo,sans-serif;padding:4px 0}
+.evb span.w{bottom:0;color:#403d39}.evb span.b{top:0;color:#f2f2ee}
+.evb.fl span.w{bottom:auto;top:0}.evb.fl span.b{top:auto;bottom:0}
+.cg-custom-svgs svg{overflow:visible}
+.gl{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:9px;color:#fff;font:800 10px/1 Archivo,sans-serif;font-style:normal;margin-right:5px;vertical-align:1px}
+.an .pv{display:block;width:100%;text-align:left;font-weight:400;padding:6px 10px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an .pv b{display:inline-block;min-width:3.4em;padding:1px 5px;border-radius:4px;text-align:center;margin-right:6px}
+.an .pv b.pw{background:#f2f2ee;color:#222}.an .pv b.pb{background:#403d39;color:#fff}
+.an .tg{gap:16px}
+.an .rv td:first-child{white-space:nowrap}
