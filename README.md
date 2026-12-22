@@ -23,27 +23,19 @@ I built it for my own chess training: one opening per colour instead of a menu o
 
 ```mermaid
 flowchart LR
-  subgraph build["npm run build (esbuild)"]
-    SRC["src/*.js and src/data<br/>lessons, openings, games"]
-    NM["node_modules<br/>Stockfish WASM, chessground CSS, Archivo font"]
-    PUB["public/<br/>app.js, sf/, board.css, index.html"]
-    SRC --> PUB
-    NM --> PUB
+  subgraph build["npm run build"]
+    direction TB
+    SRC["src/ and src/data<br/>lessons, openings, games"] --> ES["esbuild"] --> PUB["public/<br/>app.js, Stockfish WASM"]
   end
   subgraph browser["Browser"]
-    MAIN["main.js<br/>router and views"]
-    LIB["lib.js<br/>chess.js rules, chessground board"]
-    SF["Web Worker<br/>Stockfish 19 lite WASM"]
-    LS[("localStorage<br/>progress")]
-    MAIN --> LIB
-    LIB --> SF
-    MAIN --> LS
+    direction TB
+    APP["app.js<br/>chess.js rules, chessground board"] --> SF["Stockfish 19 lite<br/>in a Web Worker"]
+    APP --> LS[("localStorage<br/>progress")]
   end
-  PUB -->|served by Vercel or server.mjs| MAIN
-  PZ["puzzles.json<br/>from the Lichess database"] --> LIB
-  AN["analysis.json<br/>engine lines for legendary games"] --> MAIN
-  CC["Chess.com public API"] -->|"review.js, mistakes.js: your recent games"| MAIN
-  CHECK["npm run check<br/>tools/check-openings.mjs"] -.->|"plays every opening line against Stockfish"| SRC
+  build -->|Vercel or server.mjs| browser
+  CC["Chess.com public API<br/>your recent games"] --> browser
+  LI["puzzles.json<br/>Lichess database"] --> browser
+  CHECK["npm run check"] -.->|plays opening lines against Stockfish| build
 ```
 
 ## Choices and trade-offs
