@@ -1,5 +1,7 @@
 # Chess trainer
 
+![Screenshot](docs/screenshot.jpg)
+
 A web app for learning chess, with Stockfish running in the browser. Live at https://chess-trainer-iota-two.vercel.app
 
 ## Why I built it
