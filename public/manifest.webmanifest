@@ -1,0 +1,23 @@
+{
+  "name": "Chess trainer",
+  "short_name": "Chess",
+  "description": "Train chess with Stockfish: openings, tricks, puzzles, endgames and legendary games.",
+  "id": "/",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9eee8",
+  "theme_color": "#17362a",
+  "categories": ["games", "education"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Puzzles", "url": "/#/train/mix"},
+    {"name": "Play Stockfish", "url": "/#/play"},
+    {"name": "Your openings", "url": "/#/openings"}
+  ]
+}

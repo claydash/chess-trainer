@@ -1,5 +1,5 @@
 import {$,$$,esc,store,save,bump,engine,Board,Chess,parseLine,moveList,winp} from './lib.js';
-import {onLeave,keys,go,route,table,say,fail,bindMoves,sanList,themeName} from './main.js';
+import {STEP,onLeave,keys,go,route,table,say,fail,bindMoves,sanList,themeName} from './main.js';
 import {TRAPS,MATES,SAVES} from './data/tricks.js';import {TACTICS} from './data/middlegame.js';
 const known=k=>store.tricks[k]?'ok':'';const win=k=>{store.tricks[k]=(store.tricks[k]||0)+1;bump('trick');save()};
 const ALL=()=>[...TRAPS.map(t=>'t/'+t.id),...MATES.map(m=>'m/'+m[0]),...SAVES.map(s=>'s/'+s.id)];
@@ -27,7 +27,7 @@ export function trapView(main,id,mode){const t=TRAPS.find(x=>x.id===id);if(!t)re
   b.cg.set({lastMove:[ms[at-1].lan.slice(0,2),ms[at-1].lan.slice(2,4)]});list();say(`${foe} just played <b>${esc(ms[at-1].san)}</b>. Punish it.`);
   const done=()=>{b.lock(true);if(!bad)win('t/'+id);say(`<b>${b.chess.isCheckmate()?'Checkmate.':'The trap worked.'}</b> ${bad?'Do it once more without a miss to mark it as learned.':'Learned.'}`,bad?'':'good');$('#ct').innerHTML=`<button id="ag" class="${bad?'go1':''}">Try again</button><a class="btn ${bad?'':'go1'}" href="${after('t/'+id)}">Next trick</a>`;$('#ag').onclick=()=>route()};
   $('#ct').innerHTML=`<a class="btn" href="#/tricks/t/${id}">Watch it again</a>`;return true}
- let at=0;const b=new Board($('#b'),{side:t.side});b.lock(true);const show=n=>{at=Math.max(0,Math.min(ms.length,n));const m=ms[at-1];b.load(fens[at],m?[m.lan.slice(0,2),m.lan.slice(2,4)]:undefined);say(m?`<b>${esc(m.san)}</b> ${m.note}${at===t.find?' <b>This is the mistake.</b>':''}`:'Step through with the arrow keys, then try it.');$('#ml').innerHTML=moveList(ms.map(x=>x.san),at-1);bindMoves(show);$('#ty').classList.toggle('go1',at===ms.length);$('#fw').classList.toggle('go1',at<ms.length)};
+ let at=0;const b=new Board($('#b'),{side:t.side});b.lock(true);const show=n=>{at=Math.max(0,Math.min(ms.length,n));const m=ms[at-1];b.load(fens[at],m?[m.lan.slice(0,2),m.lan.slice(2,4)]:undefined);say(m?`<b>${esc(m.san)}</b> ${m.note}${at===t.find?' <b>This is the mistake.</b>':''}`:STEP().replace(/\.$/,', then try it.'));$('#ml').innerHTML=moveList(ms.map(x=>x.san),at-1);bindMoves(show);$('#ty').classList.toggle('go1',at===ms.length);$('#fw').classList.toggle('go1',at<ms.length)};
  $('#ct').innerHTML='<button id="bk">Back</button><button id="fw" class="go1">Next move</button><button id="ty">Try it yourself</button>';$('#bk').onclick=()=>show(at-1);$('#fw').onclick=()=>show(at+1);$('#ty').onclick=()=>go(`tricks/t/${id}/try`);keys(d=>show(at+d));show(0);return true}
 export function mateView(main,id){const t=MATES.find(x=>x[0]===id);if(!t)return false;const fen=t[2],side=fen.split(' ')[1]==='w'?'white':'black';let left=null,bad=0,dead=false;
  main.innerHTML=table(`<p><a href="#/tricks">All tricks</a></p><h1>${t[1]}</h1><p>${t[3]}</p><p id="say" class="say" aria-live="polite"></p><div class="scroll mv" id="ml"></div><div class="row" id="ct"><button id="hint">Hint</button></div>`);

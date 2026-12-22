@@ -1,6 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chess trainer</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2317362a'/><path fill='%23f0c419' d='M16 6a4.5 4.5 0 0 1 2.700 8.100c.4 4 2 6.400 4.300 8.400v3.500H9v-3.500c2.300-2 3.900-4.400 4.300-8.400A4.500 4.500 0 0 1 16 6z'/></svg>">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess trainer</title>
+<meta name="description" content="Train chess with Stockfish in your browser: two openings, tricks, puzzles, endgames, legendary games with live analysis and puzzles from your own games.">
+<meta name="theme-color" content="#17362a">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Chess">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-180.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/board.css"><link rel="stylesheet" href="/style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="#/">Chess trainer</a><nav id="nav" aria-label="Main"></nav></header><main id="main" tabindex="-1"></main>
+<header class="top"><button id="back" class="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0c419"/><path fill="#17362a" d="M16 6.5a4.2 4.2 0 0 1 2.5 7.6c.4 3.8 1.9 6 4 7.9v3.5h-13V22c2.1-1.9 3.6-4.1 4-7.9A4.2 4.2 0 0 1 16 6.5z"/></svg>Chess trainer</a><span id="ttl" class="ttl" aria-hidden="true"></span><nav id="nav" aria-label="Main"></nav></header>
+<main id="main" tabindex="-1"></main>
+<nav id="tabs" class="tabs" aria-label="Sections"></nav>
+<noscript><p style="padding:20px">This trainer needs JavaScript.</p></noscript>
 <script type="module" src="/app.js"></script></body></html>

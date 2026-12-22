@@ -1,6 +1,6 @@
 // Self-play board: you play both sides, try other moves (kept as branches), and Stockfish helps either side.
 import {$,$$,esc,store,save,engine,Board,Chess,sanLine,fmt,winp,over,parseLine} from './lib.js';
-import {onLeave,keys,playFrom} from './main.js';
+import {onLeave,keys,playFrom} from './main.js';import {seg,PLAYSEG} from './hubs.js';
 import {REP} from './data/repertoire.js';import {OPENINGS} from './data/openings.js';
 
 export const KIND={brilliant:['Brilliant','!!','#1baca6'],great:['Great move','!','#5b8bb0'],best:['Best move','★','#7fa650'],excellent:['Excellent','✓','#7fa650'],good:['Good','✓','#8a9b7e'],book:['Book move','B','#a88865'],inaccuracy:['Inaccuracy','?!','#e0ac00'],mistake:['Mistake','?','#e58f2a'],miss:['Miss','✕','#e05d4f'],blunder:['Blunder','??','#ca3431']};
@@ -22,7 +22,7 @@ export function analysisView(main){
  let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVED)||'null')}catch{}
  const o=store.opts.an??={};o.help??='both';o.labels??=true;o.flip??=false;delete o.lines;
  main.innerHTML=`<section class="table an"><div class="bwrap"><div class="anb"><div class="evb" id="evb" role="img" aria-label="Evaluation"><i id="evw"></i><span id="evt">0.0</span></div><div id="b"></div></div></div>
- <aside class="side"><h1>Self-play board</h1><p class="fine">You play White and Black. Go back to any move and try something else: every try is kept, so you can compare them.</p>
+ <aside class="side">${seg(PLAYSEG,'analyse')}<h1>Self-play board</h1><p class="fine">You play White and Black. Go back to any move and try something else: every try is kept, so you can compare them.</p>
  <div class="opts"><label>Stockfish helps <select id="oH"><option value="both">Both sides</option><option value="w">White only</option><option value="b">Black only</option><option value="off">Nobody (Hint button only)</option></select></label>
  <label class="ch"><input type="checkbox" id="oB" ${o.labels?'checked':''}> Label every move (best, blunder…)</label><label class="ch"><input type="checkbox" id="oF" ${o.flip?'checked':''}> Turn the board to the side to move</label></div>
  <p id="turn" class="turn"></p>
